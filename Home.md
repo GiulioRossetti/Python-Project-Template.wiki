@@ -4,7 +4,11 @@ This wiki is not intended to extensively cover all the topics it touches, only t
 
 The suggested reading order of the section is:
 
-- Project structure
-- Code formatting and documentation
-- Python packaging and distribution
-- Be lazy: automate with GitHub Actions
+- [Project structure](https://github.com/GiulioRossetti/Python-Project-Template/wiki/Project-Structure)
+- [Code formatting and documentation](https://github.com/GiulioRossetti/Python-Project-Template/wiki/Code-Formatting-and-Documentation)
+- [Python packaging and distribution](https://github.com/GiulioRossetti/Python-Project-Template/wiki/Python-Packaging-and-Distribution)
+- [Be lazy: automate with GitHub Actions](https://github.com/GiulioRossetti/Python-Project-Template/wiki/Be-lazy:-automate-with-GitHub-actions)
+
+Most of specific configuration details and tricks have (willingly) been overlooked in this wiki: here the focus will not be on specific use cases and advanced configurations, rather on having something ready in a quick and dirty (hopefully, not so much dirty) way.
+
+Enjoy!
