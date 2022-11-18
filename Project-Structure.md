@@ -57,5 +57,34 @@ Most importantly, structuring a package in sub-modules allow for a fine-grained 
 
 #### Entity and functions/method access: `__init__.py` 
 
+When importing a package, the visibility strategies imposed by the developer impact on how different functionalities can be accessed.
+
+The main purpose of `__init__.py` is to set such visibility rules in a hierarchical fashion.
+Each sub-module has to specify a `__init__.py` reporting the local imports of the functions/objects specified in the *.py files that describe its functionalities.
+
+As an example consider the __init__.py within the algorithm sub-module:
+
+```python
+from .sorting import *
+```
+
+In this case all methods specified within `algorithms/sorting.py` are made available at the sub-module level.
+
+In other words, all sorting functions can be used by importing them with
+
+```python
+from package_name.algorithms import *
+``` 
+
+rather then with
+
+```python
+from package_name.algorithms.sorting import *
+```
+
+**Note:** the functions that are made available are only the ones listed in the variable `__all__ ` of the imported python files (if specified).
+
+**Note 2:** if (some of) the imports need to be exposed at the main package level (i.e., not specifying `package_name.algorithms` but using only `from package_name import *`) just propagate them till reaching the outer `__init__.py` (For a working example consider the objects defined in the `package_name.classes` sub-module). 
+
 ## Unittests: is your code doing what you designed it to do?
 
