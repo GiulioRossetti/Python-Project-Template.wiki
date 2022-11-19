@@ -92,3 +92,18 @@ make clean
 A new folder docs/build will be generated containing the html files of the package documentation.
 
 #### Distribute documentation (on ReadTheDocs)
+
+The main step for deploying your project documentation on ReadTheDocs are the following:
+
+- Configure the `.readthedocs.yaml` configuration file (spacifying the which `requirements` files the service needs to use when installing the package and where to find the sphinx configuration file;
+- Check the `docs/conf.py` sphinx configuration file (with particular care to the dependencies to `mock`);
+- Create a [ReadTheDocs](https://readthedocs.org/) account and import the GitHub repository of your project (it needs to be a *public* one); 
+- Check that the configuration on the readthedocs website for your project make sense (i.e., when to build the documentation, which `requirement` file to use...);
+- If everything is correctly set, the documentation will be automatically updated whenever a new push on the main branch takes place.
+
+The most common errors you'll be facing will be due to a wrong setup of your `docs/conf.py` file.
+Among them, a classic family of errors is tied to the failed generation of the documentation due to dependencies that cannot be satisfied when installing your package from the repository. 
+
+ReadTheDocs needs to be able to locally install your package and its dependency to run sphinx and generate documentation starting from docstring: however, some of the dependencies your package relies on (mainly ones with C/C++ bindigs) might be installed by the service due to some configuration limitation. 
+To overcome this issue you can `mock` such packages by listing them in the `MOCK_MODULES` variable exposed in `docs/conf.py`. 
+For more details on mock here's the official [documentation](https://docs.python.org/3/library/unittest.mock.html).
