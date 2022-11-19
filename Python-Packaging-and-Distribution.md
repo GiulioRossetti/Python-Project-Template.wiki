@@ -4,6 +4,8 @@ This template provide (semi)automated workflows to generate pip|conda installabl
 Coda packaging is particularly challenging when performed manually. 
 For this reason, once set all the configuration files (environment.yaml and in conda/*) most of the work will be delegated to a set of GitHub actions (discussed in a separate section).
 
+For a complete guide refer to: [Conda Packaging Guide](https://docs.conda.io/projects/conda-build/en/latest/user-guide/tutorials/build-pkgs.html).
+
 Let’s focus on the configuration files.
 
 #### environment.yaml
@@ -24,6 +26,8 @@ This file specifies the command to be run by the GitHub action in charge of cond
 ## PyPi 
 Generating (and distributing) a pip installable package, even by hand, is relatively easy.
 Let’s focus on both aspects and on the configuration files needed to fulfill such tasks.
+
+For a complete guide refer to: [Python Packaging User Guide](https://packaging.python.org/en/latest/).
 
 ### Packaging
 The packaging is mainly controlled by two files: setup.py and requirements.txt: conce properly configured, the package can be generated with the following command line directive:
