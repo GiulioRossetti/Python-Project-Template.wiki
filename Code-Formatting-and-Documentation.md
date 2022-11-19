@@ -13,13 +13,13 @@ If you want to format Jupyter Notebooks, install with `pip install 'black[jupyte
 Write your code, test it and reformat it before pushing it to your GitHub repository.
 To get started right away with sensible defaults, open a command line and write:
 
-"`sh
+```sh
 black {source_file_or_directory}
 ```
 
 Moreover, you can run `Black` as a package if running it as a script doesn't work:
 
-"`sh
+```sh
 python -m black {source_file_or_directory}
 ```
 
@@ -36,7 +36,7 @@ In this wiki, we discuss the basis of [`sphinx`](https://github.com/sphinx-doc/s
 
 To get ready, install the needed packages:
 
-"`bash
+```sh
 pip install sphinx sphinx_rtd_theme mock
 ```
 
@@ -48,8 +48,7 @@ The primary goal of reStructuredText is to define and implement a markup syntax 
 
 To integrate it into your code, use the simple syntax and fields shown in the official documentation when describing the behavior of your functions, as in the following example:
 
-"`python
-
+```python
 def to_json(profiles: Profiles) -> str:
     """
     Convert the Profiles object to JSON.
@@ -79,13 +78,13 @@ All those information will be automatically integrated within the documentation 
 
 To generate the documentation locally (after having installed ``sphinx``, ``sphinx_rtd_theme`` and ``mock`` using **pip**) move to the ``docs`` folder and run:
 
-"`bash 
+```bash 
 make HTML
 ```
 
 To clean the generated documentation, run:
 
-"`bash 
+```bash 
 make clean
 ```
 
