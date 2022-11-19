@@ -123,4 +123,5 @@ class TestAlgorithms(unittest.TestCase):
 The unit test imports all the needed classes and methods from your package (and other ones if needed), reproduce a minimal flow to invoke the functionality you want to test, and try to verify some conditions (i.e., in our case that the original object is equal to the one reconstructed from its json representation).
 
 **Note:** unit test file names *must* follow the naming convention `test_*.py`.
+
 **Note 2:** unit test functions *must* follow the naming convention `def test_*` and being defined as methods of a `Test*(unittest.TestCase)` object. 
