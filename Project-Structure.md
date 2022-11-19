@@ -88,3 +88,39 @@ from package_name.algorithms.sorting import *
 
 ## Unittests: is your code doing what you designed it to do?
 
+Ok,your code is ready to be packaged and distributed!
+Wait, are you sure that your functions are doing what you designed them to do?
+
+One of the best practices to (at least try to) ensure that the expected behavior of your code is satisfied is to write unit tests (possibly as soon as a new functionality is added to the project).
+
+A unit test is a small test, one that checks that a single component operates in the right way. 
+It helps you to isolate what is broken in your application and fix it faster.
+
+To get started check the [official documentation](https://docs.python.org/3/library/unittest.html) and give a look to the (minimal) working examples in `package_name/test/`.
+
+Consider, as a toy example, this pice of code from `package_name/test/test_io.py` that checks the `to_json()` and `from_json()` functions implemented in `package_name/readwrite/io.py`.
+
+```python
+import unittest
+from package_name import Profiles, Profile
+from package_name.readwrite import *
+
+class TestAlgorithms(unittest.TestCase):
+    def test_io_profiles(self):
+        pls = Profiles()
+        pls.add_profile(Profile("John", 20, "M"))
+        pls.add_profile(Profile("Jane", 25, "F"))
+        pls.add_profile(Profile("Jack", 22, "M"))
+        pls.add_profile(Profile("Jill", 21, "F"))
+        pls.add_profile(Profile("Jenny", 23, "F"))
+        pls.add_profile(Profile("Jared", 24, "M")
+
+        json_str = to_json(pls)
+        pls2 = from_json(json_str)
+        self.assertEqual(pls, pls2)
+```
+
+The unit test imports all the needed classes and methods from your package (and other ones if needed), reproduce a minimal flow to invoke the functionality you want to test, and try to verify some conditions (i.e., in our case that the original object is equal to the one reconstructed from its json representation).
+
+**Note:** unit test file names *must* follow the naming convention `test_*.py`.
+**Note 2:** unit test functions *must* follow the naming convention `def test_*` and being defined as methods of a `Test*(unittest.TestCase)` object. 
