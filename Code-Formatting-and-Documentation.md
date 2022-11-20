@@ -1,6 +1,6 @@
 ## Make it Black!
 
-Writing code is a form of art: ensure that others can read your code as quickly as possible, starting from adopting standard readable formatting.
+Writing code is a form of art: ensure that others can read your code as easily as possible, starting from adopting standard, readable, formatting.
 
 Fortunately, `Black` is designed to simplify your life and automate code reformatting. 
 
