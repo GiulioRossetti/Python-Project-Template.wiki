@@ -23,7 +23,7 @@ Moreover, you can run `Black` as a package if running it as a script doesn't wor
 python -m black {source_file_or_directory}
 ```
 
-That's it 5 only 5-seconds tasks to improve the readability of your code (and if you're not a command line fan, `Black` is also fully integrated into most Python IDE). 
+That's it. A 5-seconds tasks to improve the readability of your code (and if you're not a command line fan, `Black` is also fully integrated into most Python IDE). 
 
 ## Sphinx documentation from docstrings
 
