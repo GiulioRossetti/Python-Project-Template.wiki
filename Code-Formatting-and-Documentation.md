@@ -40,6 +40,79 @@ To get ready, install the needed packages:
 pip install sphinx sphinx_rtd_theme mock
 ```
 
+#### Configure Sphinx
+
+After satisfying all the needed dependencies, it's time to set up and configure sphinx for our project.
+You have two options:
+
+- (lazy one): copy the `docs/` folder of this repository in your project root and adjust the needed configuration;
+- (standard one) generate the `docs/` folder from the command line.
+
+The second option is easy to accomplish and the one that you should follow (but who am I to blame you for being lazy?): 
+
+```bash
+cd /path/to/project
+mkdir docs
+cd docs
+sphinx-quickstart
+```
+
+That's it.
+
+When you have the `docs/` folder ready, it is time to adjust all the needed configurations. 
+To do so, open the `docs/conf.py`and start looking at its contents. 
+
+**Hint:** the is well-commented and easy to modify. However, for your first run, use the one provided in this project as an example. For more advanced stuff, refer to the official [documentation](https://docs.readthedocs.io/en/stable/index.html).
+
+As you have undoubtedly noticed, in the current template project, the `docs/` folder comes with a few `*.rst` files (e.g., `index.rst`).
+Those files represent the pages of your documentation in *reStructuredText* syntax (you'll read something about it in a while).
+
+For now, open `index.rst` and focus on the following lines:
+
+```python
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   installing.rst
+   API.rst
+``` 
+
+This is how `*.rst` files specify the creation of a sidebar menu. Other directives in the same file are easy to grasp; therefore, I'll leave them to you to check.
+
+Conversely, if you open `docs/API.rst`, you'll see an example of "how" magic unfolds.
+
+```python
+.. current module:: package_name
+.. autoclass:: Profile
+    :members:
+    :inherited-members:
+```
+
+This snippet tells sphinx to import `package_name` and to generate the `Profile` class documentation (starting from its methods docstrings).
+
+Similarly,
+
+```python
+.. automodule:: package_name.algorithms
+
+.. autosummary::
+    :toctree: algs/
+
+    sort_profiles_by_age
+    sort_profiles_by_name
+```
+
+tells sphinx to import `package_name.algorithms` and generate a summary of two functions it defines (Note: all functions implemented in a sub-module but not listed in the `autosummary` directive are not reported in the docs).
+
+As a result: 
+- a table with a synthetic description of the listed functions is generated and
+- for each listed function, a dedicated HTML page with additional details and use cases (if present in the docstring) is generated (and stored under `docs/algs/` and linked to the table entry.
+
+Of course, there is much more to learn on sphinx; However, understanding how those two snippets work should be enough to organize minimal documentation for your first project.
+
+Now, let's talk briefly about writing your documentation pages.
+
 #### Docstrings: reStructuredText
 
 [reStructuredText](https://docutils.sourceforge.io/rst.html) is an easy-to-read, what-you-see-is-what-you-get plaintext markup syntax and parser system. It is useful for in-line program documentation (such as Python docstrings), for quickly creating simple web pages, and for standalone documents. 
@@ -71,8 +144,6 @@ def to_json(profiles: Profiles) -> str:
 The documentation specifies the function rationale, required inputs, expected outputs, and a simple example of Usage.
 All those information will be automatically integrated within the documentation pages (still written in reStructuredText format) by the `sphinx` engine. For a working example, refer to the `docs/*.rst` files.
 
-
-#### Configure Sphinx
 
 #### Generate documentation
 
